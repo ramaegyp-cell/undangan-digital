@@ -166,7 +166,16 @@
   }
   .intro-progress span{flex:1;height:3px;border-radius:99px;background:rgba(253,248,236,.32);overflow:hidden}
   .intro-progress i{display:block;height:100%;width:0;background:var(--gold-soft);border-radius:99px}
-  .intro-tap{position:absolute;top:0;bottom:0;z-index:6;background:none;border:none;padding:0}
+  /* no blue tap/focus/selection overlay when tapping through scenes */
+  #intro{-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+  #intro ::selection{background:transparent}
+  #intro button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+  #intro button:focus{outline:none}
+  #intro button:focus-visible{outline:2px solid var(--gold-soft);outline-offset:2px}
+  .intro-tap{position:absolute;top:0;bottom:0;z-index:6;background:none;border:none;padding:0;outline:none}
+  .intro-tap:active{background:transparent}
+  .intro-tap:focus{outline:none}
+  #intro .intro-tap:focus-visible{outline:2px solid var(--gold-soft);outline-offset:-2px}
   .intro-tap.prev{left:0;width:28%}
   .intro-tap.next{right:0;width:72%}
   .intro-hint{
