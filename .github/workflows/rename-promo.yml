@@ -1,0 +1,16 @@
+name: Rename promo
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  rename:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Rename video
+        run: |
+          git mv -f promo-v3-upload.mp4 promo.mp4
+          git config user.name "ramaegyp-cell"
+          git config user.email "ramaegyp-cell@users.noreply.github.com"
+          git commit -m "Rename promo-v3-upload.mp4 to promo.mp4"
+          git push
